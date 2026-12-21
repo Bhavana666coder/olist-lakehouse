@@ -1,0 +1,6 @@
+workload,returned_records,selectivity_pct,unpartitioned_selected_files,partitioned_selected_files,unpartitioned_selected_bytes,partitioned_selected_bytes,selected_file_reduction_pct,unpartitioned_mean_scan_rows,partitioned_mean_scan_rows,scan_row_reduction_pct,unpartitioned_mean_scan_time_ms,partitioned_mean_scan_time_ms,scan_time_reduction_pct,unpartitioned_mean_metadata_time_ms,partitioned_mean_metadata_time_ms
+full_scan,1988820,100.0,8,64,106560838,106319319,0.2266,1988820,1988820,0.0,23169.6,31257.6,-34.9078,25.4,37.8
+high_selectivity,1929560,97.020344,8,8,106560838,103439692,2.929,1988820,1929560,2.9797,27546,29482.6,-7.0304,24,27.4
+medium_selectivity,46820,2.35416,8,24,106560838,2245349,97.8929,1028820,46820,95.4492,26615,25267.8,5.0618,45.2,51.4
+low_selectivity,12500,0.628513,8,8,106560838,573990,99.4613,1028820,12500,98.785,37879.6,25072.2,33.8108,35,56.8
+very_low_selectivity,40,0.002011,8,8,106560838,20283,99.981,194804,40,99.9795,31377.2,32180.8,-2.5611,27.2,138.8

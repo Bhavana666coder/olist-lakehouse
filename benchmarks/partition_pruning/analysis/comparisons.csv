@@ -1,0 +1,6 @@
+workload,unpartitioned_mean_seconds,partitioned_mean_seconds,mean_runtime_reduction_pct,mean_speedup,unpartitioned_median_seconds,partitioned_median_seconds,median_runtime_reduction_pct,median_speedup,partitioned_wins,unpartitioned_wins,ties,partitioned_win_rate_pct
+full_scan,33.8488,36.9134,-9.0538,0.917,34.4402,38.5202,-11.8466,0.8941,2,3,0,40.0
+high_selectivity,39.1461,38.4214,1.8513,1.0189,30.6196,16.074,47.5042,1.9049,2,3,0,40.0
+medium_selectivity,40.9246,55.0423,-34.4969,0.7435,34.2402,25.9423,24.2344,1.3199,3,2,0,60.0
+low_selectivity,60.6793,41.2783,31.973,1.47,48.7418,33.0762,32.14,1.4736,5,0,0,100.0
+very_low_selectivity,40.7991,55.6303,-36.3518,0.7334,39.3951,31.8041,19.2689,1.2387,4,1,0,80.0

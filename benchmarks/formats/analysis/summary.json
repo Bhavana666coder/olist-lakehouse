@@ -1,0 +1,98 @@
+[
+  {
+    "workload": "full_scan",
+    "format": "csv",
+    "trials": 5,
+    "mean_seconds": 52.2932,
+    "median_seconds": 25.1573,
+    "stddev_seconds": 53.6444,
+    "minimum_seconds": 22.6188,
+    "maximum_seconds": 146.9679,
+    "range_seconds": 124.3491,
+    "cv_pct": 102.5838
+  },
+  {
+    "workload": "full_scan",
+    "format": "parquet",
+    "trials": 5,
+    "mean_seconds": 46.9122,
+    "median_seconds": 23.1725,
+    "stddev_seconds": 41.8673,
+    "minimum_seconds": 13.2011,
+    "maximum_seconds": 96.772,
+    "range_seconds": 83.5709,
+    "cv_pct": 89.2461
+  },
+  {
+    "workload": "column_pruning",
+    "format": "csv",
+    "trials": 5,
+    "mean_seconds": 20.8309,
+    "median_seconds": 17.678,
+    "stddev_seconds": 6.1701,
+    "minimum_seconds": 17.0568,
+    "maximum_seconds": 31.5555,
+    "range_seconds": 14.4987,
+    "cv_pct": 29.6201
+  },
+  {
+    "workload": "column_pruning",
+    "format": "parquet",
+    "trials": 5,
+    "mean_seconds": 13.0692,
+    "median_seconds": 11.5786,
+    "stddev_seconds": 3.1097,
+    "minimum_seconds": 11.2752,
+    "maximum_seconds": 18.5575,
+    "range_seconds": 7.2823,
+    "cv_pct": 23.7942
+  },
+  {
+    "workload": "filtered",
+    "format": "csv",
+    "trials": 5,
+    "mean_seconds": 28.0815,
+    "median_seconds": 20.3676,
+    "stddev_seconds": 14.8457,
+    "minimum_seconds": 18.1116,
+    "maximum_seconds": 53.174,
+    "range_seconds": 35.0624,
+    "cv_pct": 52.8664
+  },
+  {
+    "workload": "filtered",
+    "format": "parquet",
+    "trials": 5,
+    "mean_seconds": 26.1744,
+    "median_seconds": 14.8711,
+    "stddev_seconds": 22.8162,
+    "minimum_seconds": 12.4585,
+    "maximum_seconds": 66.2493,
+    "range_seconds": 53.7908,
+    "cv_pct": 87.1701
+  },
+  {
+    "workload": "aggregation",
+    "format": "csv",
+    "trials": 5,
+    "mean_seconds": 102.6261,
+    "median_seconds": 26.5036,
+    "stddev_seconds": 114.9921,
+    "minimum_seconds": 24.6023,
+    "maximum_seconds": 282.7775,
+    "range_seconds": 258.1752,
+    "cv_pct": 112.0496
+  },
+  {
+    "workload": "aggregation",
+    "format": "parquet",
+    "trials": 5,
+    "mean_seconds": 29.0806,
+    "median_seconds": 18.345,
+    "stddev_seconds": 23.8649,
+    "minimum_seconds": 16.9007,
+    "maximum_seconds": 71.7082,
+    "range_seconds": 54.8075,
+    "cv_pct": 82.0647
+  }
+]

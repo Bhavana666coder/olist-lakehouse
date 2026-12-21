@@ -1,11 +1,28 @@
+# Raw datasets and generated data
 data/
 *.csv
 *.parquet
+
+# Preserve structured benchmark CSV results
+!benchmarks/analysis/*.csv
+!benchmarks/**/analysis/*.csv
+
+# Python environments and cache
 __pycache__/
+*.pyc
 .venv/
+.venv-benchmarks/
+
+# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# IDE configuration
 .idea/
 .vscode/
+
+# Raw execution logs
 *.log
 
 # Python build files
@@ -20,3 +37,14 @@ verify_curated_results.txt
 
 # Temporary and backup files
 docker/docker-compose.yml.backup
+src/08_train_backup.py
+
+# Historical raw benchmark logs and failed executions
+benchmarks/archive/
+benchmarks/**/archive/
+benchmarks/recovery/
+benchmarks/recovery_logs/
+
+# Operating system files
+.DS_Store
+Thumbs.db

@@ -1,78 +1,363 @@
 # Brazilian E-Commerce Data Lakehouse
 
-## 1. Project Overview
+An end-to-end data engineering and distributed analytics
+project using Apache Spark, Hadoop YARN, and HDFS, built
+on the Brazilian E-Commerce Public Dataset by Olist.
 
-This project builds a data lakehouse using the Brazilian E-Commerce Public Dataset by Olist.
+The project integrates data ingestion, transformation,
+analytical processing, data quality validation, distributed
+performance engineering, and machine learning.
 
-It uses distributed storage and processing technologies to organize e-commerce data and support analytical workloads. The project also includes a machine learning workflow to investigate whether customers are likely to make another purchase.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![Spark](https://img.shields.io/badge/Apache%20Spark-3.5.1-E25A1C)
+![Hadoop](https://img.shields.io/badge/Apache%20Hadoop-3.3.6-66CCFF)
+![Docker](https://img.shields.io/badge/Docker-2496ED?logo=docker&logoColor=white)
+![HDFS](https://img.shields.io/badge/Storage-HDFS-blue)
+![YARN](https://img.shields.io/badge/Resource%20Manager-YARN-orange)
 
-## 2. Technologies Used
+---
 
-- Python
-- Apache Hadoop 3.3.6
-- Hadoop Distributed File System (HDFS)
-- Apache Spark 3.5.1
-- YARN
-- Docker and Docker Compose
-- PySpark MLlib
-- Git and GitHub
+## Project Highlights
 
-## 3. Data Lakehouse Architecture
+| Engineering metric | Result |
+|---|---:|
+| Synthetic records across three scaled datasets | 6,230,640 |
+| Validated query benchmark executions | 225 |
+| Unique YARN application IDs | 225 |
+| Performance optimization categories | 5 |
+| Performance visualizations | 48 |
+| Spark query mean runtime reduction | 53.54% |
+| Maximum skewed partition-size reduction | 86.20% |
+| CSV-to-Parquet storage reduction | 75.79% |
+| Small-file layout storage reduction | 85.71% |
+| Classification models evaluated | 6 |
 
-The project organizes data into logical processing layers:
+Performance improvements are relative to experiment-specific
+baselines in a local Docker-based Spark and Hadoop environment.
+
+The scaled records are synthetic benchmark records, not
+additional real-world transactions.
+
+## 1. Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Programming | Python, PySpark, SQL |
+| Distributed processing | Apache Spark 3.5.1 |
+| Distributed storage | Hadoop HDFS |
+| Resource management | Hadoop YARN |
+| Infrastructure | Docker, Docker Compose |
+| Analytical storage | Apache Parquet, Snappy |
+| Machine learning | PySpark MLlib |
+| Statistical analysis | Python, NumPy |
+| Visualization | Matplotlib |
+| Version control | Git, GitHub |
+
+## 2. System Architecture
 
 ```text
-Olist CSV Datasets
-        |
-        v
-   Data Ingestion
-        |
-        v
-   Raw Data Layer
-        |
-        v
-Data Cleaning and Transformation
-        |
-        v
-  Cleaned Data Layer
-        |
-        v
-Data Curation and Analytics
-        |
-        v
-Curated and Analytics Layers
-        |
-        v
-   Analytical Outputs
+                  Olist E-Commerce Dataset
+                            |
+                            v
+                     Data Ingestion
+                            |
+                            v
+                     Raw Data Layer
+                            |
+                            v
+              Data Cleaning and Validation
+                            |
+                            v
+                   Cleaned Data Layer
+                            |
+                +-----------+-----------+
+                |                       |
+                v                       v
+        Curated Data Layer      Synthetic Data Scaling
+                |                       |
+                v                       v
+         Analytical Layer       Spark on Hadoop YARN
+                |                       |
+                v                       v
+        Feature Engineering     Performance Benchmarks
+                |                       |
+                v                       v
+        Machine Learning        Correctness Validation
+                                        |
+                                        v
+                                Statistical Analysis
+                                        |
+                                        v
+                              Performance Visualizations
 ```
 
-HDFS provides distributed storage, while Apache Spark supports data processing. Docker Compose manages the containerized environment.
+HDFS provides distributed storage, Spark performs data
+processing, and YARN manages application resources.
 
-## 4. Repeat-Purchase Prediction
+Docker Compose provides a reproducible local development
+environment.
 
-The machine learning component investigates whether customers are likely to make another purchase based on information about their first order.
+## 3. Data Engineering Pipeline
 
-The workflow includes:
+### Raw Layer
+
+Stores ingested source datasets while preserving their
+original structure.
+
+### Cleaned Layer
+
+Applies data transformations and prepares structured
+datasets for downstream processing.
+
+### Curated Layer
+
+Organizes processed datasets for analytical workloads.
+
+### Analytics Layer
+
+Supports analytical queries and downstream feature
+engineering.
+
+### Feature Layer
+
+Prepares customer-level features for repeat-purchase
+prediction experiments.
+
+## 4. Dataset Scaling and Data Quality
+
+The original Olist datasets were synthetically expanded
+using a replication factor of 20 for performance testing.
+
+| Dataset | Original records | Scaled records |
+|---|---:|---:|
+| Order items | 112,650 | 2,253,000 |
+| Orders | 99,441 | 1,988,820 |
+| Customers | 99,441 | 1,988,820 |
+| Total | 311,532 | 6,230,640 |
+
+Identifiers were modified consistently to preserve
+relationships between scaled datasets.
+
+### Validation
+
+The benchmark data validation includes:
+
+- Expected record counts.
+- Duplicate primary-key checks for orders and customers.
+- Null primary-key checks.
+- Order-item-to-order relationship checks.
+- Order-to-customer relationship checks.
+- Dataset schema comparisons.
+- Workload-specific result checksums.
+- Bidirectional dataset equality checks where applicable.
+
+The scaled datasets passed the implemented validation checks.
+
+## 5. Spark Performance Engineering
+
+A reproducible benchmarking framework evaluates distributed
+query execution, data distribution, storage efficiency,
+and physical file organization.
+
+### Benchmark Environment
+
+| Configuration | Value |
+|---|---|
+| Spark | 3.5.1 |
+| Hadoop | 3.3.6 |
+| Resource manager | YARN |
+| Storage | HDFS |
+| Deployment | Docker Compose |
+| YARN memory capacity | 4096 MB |
+| YARN virtual cores | 4 |
+| Requested Spark executors | 2 |
+| Executor memory | 1 GB each |
+| Executor cores | 1 each |
+| Dynamic allocation | Disabled |
+
+### Experiment Inventory
+
+| Experiment | Executions | Graphs |
+|---|---:|---:|
+| Spark query optimization | 25 | 5 |
+| Data skew optimization | 20 | 7 |
+| CSV vs Parquet | 40 | 9 |
+| Advanced partition pruning | 50 | 12 |
+| Advanced small-file optimization | 90 | 15 |
+| Total | 225 | 48 |
+
+All selected query executions are supported by structured
+results and experiment-specific validation.
+
+### 5.1 Shuffle, Broadcast Joins and AQE
+
+Evaluates shuffle partition tuning, explicit broadcast
+joins, and Adaptive Query Execution.
+
+| Configuration | Mean runtime | Runtime reduction |
+|---|---:|---:|
+| Baseline | 91.64 s | Baseline |
+| Reduced shuffle partitions | 53.04 s | 42.13% |
+| Broadcast joins | 44.54 s | 51.40% |
+| AQE | 44.06 s | 51.92% |
+| Combined optimization | 42.57 s | 53.54% |
+
+The combined configuration achieved approximately
+2.15x speedup across the pooled selected measurements.
+
+![Spark Query Optimization](benchmarks/figures/01_execution_time.png)
+
+Physical execution plans confirmed broadcast hash joins,
+sort-merge joins, and adaptive shuffle coalescing.
+
+The pooled results span two benchmark phases with
+different Spark UI settings.
+
+### 5.2 Data Skew Optimization
+
+Implemented targeted and frequency-based adaptive salting
+to improve partition balance.
+
+| Metric | Baseline | Adaptive salting |
+|---|---:|---:|
+| Largest partition | 834,920 | 115,193 |
+| Empty partitions | 28 | 0 |
+| Non-empty partitions | 22 | 50 |
+
+Results:
+
+- 86.20% reduction in maximum partition size.
+- 82.27% reduction in partition-size standard deviation.
+
+![Data Skew Optimization](benchmarks/skew/figures/01_partition_distribution.png)
+
+Improved partition balance did not consistently translate
+into faster end-to-end joins.
+
+This experiment demonstrates the importance of measuring
+optimization overhead alongside distribution improvements.
+
+### 5.3 CSV vs Parquet
+
+Compared uncompressed CSV with Snappy-compressed Parquet
+using equivalent datasets containing 1,988,820 records.
+
+| Format | Storage |
+|---|---:|
+| CSV | 419.91 MiB |
+| Snappy Parquet | 101.65 MiB |
+
+Results:
+
+- 75.79% lower storage consumption.
+- 34.50% lower median column-pruning runtime.
+- Parquet won 18 of 20 paired query comparisons.
+
+![Storage Format Comparison](benchmarks/formats/figures/01_storage_comparison.png)
+
+The experiment evaluates storage format and compression
+together rather than isolating their individual effects.
+
+### 5.4 Advanced Partition Pruning
+
+Compared partitioned and unpartitioned Parquet layouts
+across five filter workloads.
+
+For the low retained-fraction workload:
+
+- 99.46% reduction in selected-file size.
+- 31.97% reduction in mean query runtime.
+- Partitioned layout won all five paired trials.
+
+![Partition Pruning](benchmarks/partition_pruning/figures/05_selected_file_sizes.png)
+
+Selected-file size represents the logical size of
+selected files, not actual storage bytes read.
+
+Partitioning did not improve every workload.
+
+### 5.5 Advanced Small-File Optimization
+
+Evaluated six physical file layouts across three workloads
+using five trials per configuration.
+
+| Physical files | Storage |
+|---:|---:|
+| 200 | 207.81 MiB |
+| 100 | 200.21 MiB |
+| 50 | 185.10 MiB |
+| 8 | 101.61 MiB |
+| 2 | 41.88 MiB |
+| 1 | 29.70 MiB |
+
+The single-file layout achieved 85.71% lower storage
+consumption relative to the 200-file baseline.
+
+![Small-File Storage Optimization](benchmarks/small_files/figures/01_storage_consumption.png)
+
+Best observed mean runtime reductions in the post-restart
+session:
+
+| Workload | Best layout | Mean reduction |
+|---|---:|---:|
+| Full scan | 1 file | 57.56% |
+| Column pruning | 1 file | 42.99% |
+| Aggregation | 8 files | 38.37% |
+
+The optimal file layout depends on workload characteristics,
+available resources, storage requirements, and runtime
+stability.
+
+Storage differences reflect file organization, data
+distribution, Parquet encoding, and compression.
+
+## 6. Benchmark Methodology and Reproducibility
+
+The benchmarking framework includes:
+
+- Automated benchmark execution.
+- Repeated query measurements.
+- Workload-specific correctness validation.
+- Physical execution plan inspection.
+- Mean and median runtime analysis.
+- Sample standard deviation.
+- Coefficient of variation.
+- Runtime reduction and speedup calculations.
+- Paired comparisons where applicable.
+- Session-aware statistical analysis.
+- Structured CSV and JSON results.
+- Automated performance visualization.
+
+All valid slow measurements are retained.
+
+Disrupted and incomplete executions are documented
+separately from the selected benchmark measurements.
+
+### Benchmark Documentation
+
+- [Complete performance engineering report](benchmarks/results.md)
+- [Historical preliminary benchmark report](benchmarks/results_original.md)
+- [Small-file optimization report](benchmarks/small_files/README.md)
+- [Consolidated project summary](benchmarks/consolidated/project_summary.json)
+- [Experiment audit](benchmarks/consolidated/experiment_audit.json)
+- [All benchmark results](benchmarks/consolidated/all_benchmark_results.json)
+
+## 7. Repeat-Purchase Prediction
+
+The machine learning component investigates whether
+customers are likely to make another purchase using
+information about their first-order experience.
+
+### Workflow
+
 1. Feature engineering.
 2. Chronological training and testing split.
-3. Handling class imbalance using class weights where supported.
-4. Training and evaluating classification models.
-5. Comparing models using multiple evaluation metrics.
-6. Selecting a candidate model using Precision-Recall AUC (PR-AUC).
+3. Class imbalance handling using class weights where supported.
+4. Classification model training.
+5. Model evaluation using multiple metrics.
+6. Candidate selection using Precision-Recall AUC.
 
-### Classification Models
-
-Six classification algorithms were evaluated:
-- Logistic Regression
-- Linear Support Vector Machine (Linear SVM)
-- Decision Tree
-- Random Forest
-- Gradient-Boosted Trees
-- Naive Bayes
-
-A Linear Regression experiment was also trained separately. Its regression metrics are not directly comparable with the classification metrics.
-
-## 5. Model Comparison Results
+### Classification Results
 
 | Model | ROC-AUC | PR-AUC | Precision | Recall | F1-score | Accuracy |
 |---|---:|---:|---:|---:|---:|---:|
@@ -83,149 +368,225 @@ A Linear Regression experiment was also trained separately. Its regression metri
 | Gradient-Boosted Trees | 0.5565 | 0.0304 | 0.0290 | 0.4325 | 0.0544 | 0.6449 |
 | Naive Bayes | 0.5102 | 0.0242 | 0.0241 | 0.4325 | 0.0457 | 0.5734 |
 
-### Candidate Model Selection
+Linear SVM was selected as a candidate because it achieved
+the highest PR-AUC among the evaluated classifiers.
 
-Linear SVM was selected because it achieved the highest PR-AUC, approximately 0.0368, among the six evaluated classifiers.
+Logistic Regression achieved the highest ROC-AUC and
+F1-score, while Random Forest achieved the highest accuracy.
 
-Logistic Regression achieved the highest ROC-AUC and F1-score. Random Forest achieved the highest accuracy, but accuracy alone is not a suitable selection criterion for this imbalanced dataset.
+A separate Linear Regression experiment was also performed.
+Its regression metrics are not directly comparable with
+classification metrics.
 
-### Limitations
+### Evaluation Metrics
 
-The test set contains many more non-repeat customers than repeat customers. Low precision and modest PR-AUC indicate that the models have limited predictive performance.
+- ROC-AUC: Ranking performance across classification thresholds.
+- PR-AUC: Precision-recall performance for imbalanced datasets.
+- Precision: Fraction of predicted positives that are correct.
+- Recall: Fraction of actual positives identified.
+- F1-score: Harmonic mean of precision and recall.
+- Accuracy: Fraction of all predictions that are correct.
 
-Linear SVM should be treated as a candidate for further improvement, not as a highly accurate production-ready model.
+### Machine Learning Limitations
 
-Some features describe the first-order experience, including delivery, review, and order-status information. Therefore, the prediction should be interpreted as occurring after the first-order experience, rather than strictly at checkout.
+The dataset is highly imbalanced.
 
-## 6. Evaluation Metrics
+Low precision and modest PR-AUC indicate limited predictive
+performance. The selected model is an experimental candidate,
+not a production-ready classifier.
 
-- **ROC-AUC:** Measures how well the model ranks positive examples above negative examples.
-- **PR-AUC:** Summarizes the precision-recall trade-off and is useful for imbalanced datasets.
-- **Precision:** The proportion of predicted repeat customers who actually repeat.
-- **Recall:** The proportion of actual repeat customers identified by the model.
-- **F1-score:** The harmonic mean of precision and recall.
-- **Accuracy:** The proportion of all predictions that are correct.
+Features describing delivery, reviews, and order status
+are available after the first-order experience rather
+than strictly at checkout.
 
-## 7. Project Structure
+Model comparison results are available in:
+
+    results/model_comparison.csv
+
+Model artifacts and evaluation outputs are stored in HDFS
+in the configured execution environment.
+
+## 8. Project Structure
 
 ```text
 olist-lakehouse/
 ├── docker/
+│   ├── docker-compose.yml
+│   ├── hadoop.env
+│   └── hadoop-config/
 ├── docs/
-├── benchmarks/
 ├── sql/
 ├── src/
+│   ├── 01_ingest_raw.py
+│   ├── 02_clean.py
+│   ├── 03_curate.py
+│   ├── 04_verify_curated.py
+│   ├── 05_analytics.py
 │   ├── 07_features.py
+│   ├── 08_scale_data.py
 │   ├── 08_train.py
+│   ├── 09_benchmark.py
 │   ├── 09_train_six_models.py
-│   ├── 10_compare_models.py
-│   └── 10_finish_naive_bayes.py
+│   ├── 14_profile_skew.py
+│   ├── 15_partition_skew.py
+│   ├── 16_adaptive_salting.py
+│   ├── 17_validate_skew_join.py
+│   ├── 18_skew_join_benchmark.py
+│   ├── 19_prepare_format_benchmark.py
+│   ├── 20_format_query_benchmark.py
+│   ├── 21_prepare_partition_benchmark.py
+│   ├── 22_partition_query_benchmark.py
+│   ├── 23_prepare_small_file_benchmark.py
+│   ├── 24_small_file_query_benchmark.py
+│   ├── test_yarn_resources.py
+│   └── validate_benchmark_data.py
+├── benchmarks/
+│   ├── analysis/
+│   ├── figures/
+│   ├── skew/
+│   ├── formats/
+│   ├── partition_pruning/
+│   ├── small_files/
+│   ├── consolidated/
+│   ├── audit_all_benchmarks.py
+│   ├── requirements.txt
+│   ├── results_original.md
+│   └── results.md
 ├── results/
-│   └── model_comparison.csv
-├── data/
 └── README.md
 ```
 
-## 8. Results Location
+The tree highlights selected project files rather than
+listing every implementation file.
 
-The classification comparison is available in:
+## 9. Getting Started
 
-`results/model_comparison.csv`
+### Prerequisites
 
-The training scripts save model artifacts and evaluation outputs to HDFS in the configured project environment.
+- Linux or a compatible development environment.
+- Docker Engine.
+- Docker Compose.
+- Python 3.
+- Olist source datasets for pipeline execution.
+- Sufficient local memory and storage.
 
-## 9. Future Improvements
+### Start the Infrastructure
 
-- Improve feature selection and engineering.
-- Evaluate alternative methods for handling class imbalance.
-- Tune classification thresholds using validation data.
-- Perform systematic hyperparameter tuning.
+```bash
+docker compose -f docker/docker-compose.yml up -d
+```
+
+### Verify Container Status
+
+```bash
+docker compose -f docker/docker-compose.yml ps
+```
+
+### Verify YARN Resources
+
+```bash
+docker exec resourcemanager \
+bash -lc 'yarn node -list -all -showDetails'
+```
+
+### Verify Spark
+
+```bash
+docker exec spark-client \
+/opt/spark/bin/spark-submit --version
+```
+
+### Validate Published Benchmark Artifacts
+
+```bash
+python3 benchmarks/audit_all_benchmarks.py
+```
+
+The artifact audit validates result counts, unique
+application IDs, and PNG file signatures.
+
+### Visualization Environment
+
+```bash
+python3 -m venv .venv-benchmarks
+
+source .venv-benchmarks/bin/activate
+
+python -m pip install -r benchmarks/requirements.txt
+```
+
+The published structured results support regeneration
+of performance visualizations.
+
+Raw execution logs and generated datasets are excluded
+from the repository. Re-running benchmark experiments
+requires preparing the source datasets and HDFS layouts
+in the configured environment.
+
+## 10. Engineering Limitations
+
+- The infrastructure is a local Docker-based Hadoop cluster.
+- The scaled dataset contains synthetic records.
+- Executor resources are limited.
+- Cold-cache conditions were not strictly controlled.
+- Some benchmark runtimes exhibit substantial variability.
+- Multiple YARN sessions were involved.
+- Some configurations differ in Spark UI settings.
+- File layout and compression effects were not isolated.
+- Actual storage bytes read were not systematically measured.
+- Peak memory, CPU utilization, network transfer, and
+  spill metrics were not systematically measured.
+- Independent YARN completion-status verification is
+  incomplete for some recorded applications.
+- Monetary infrastructure cost savings were not measured.
+
+The performance results are specific to the tested
+environment and workloads.
+
+## 11. Future Improvements
+
+### Data Engineering
+
+- Improve workflow orchestration.
+- Expand incremental ingestion and data quality monitoring.
+- Improve warehouse modeling and analytical interfaces.
+- Extend streaming pipeline reliability.
+- Add automated pipeline integration tests.
+
+### Performance Engineering
+
+- Multi-node cluster benchmarking.
+- Spark History Server and event-log integration.
+- Stage-level shuffle metrics.
+- Executor memory and garbage collection profiling.
+- Controlled cold-cache and warm-cache experiments.
+- Automated performance regression testing.
+- Cloud cost-performance evaluation.
+
+### Machine Learning
+
+- Improve feature engineering.
 - Compare against simple baseline models.
+- Tune classification thresholds.
+- Perform systematic hyperparameter optimization.
 - Improve precision while retaining useful recall.
-- Validate the final candidate on additional time periods.
-- Review feature availability to prevent information leakage.
+- Validate models on additional time periods.
+- Review feature availability and potential leakage.
 
-## 10. Repository
+## 12. Dataset Attribution
 
-Source code and project documentation are maintained in the GitHub repository:
+Brazilian E-Commerce Public Dataset by Olist.
 
-https://github.com/Bhavana666coder/olist-lakehouse
+The original dataset is required for reproducing the
+data processing pipeline.
 
----
+Synthetic benchmark records were derived from the
+original datasets for performance experiments.
 
-## 11. Spark on YARN Performance Tuning Study
+## 13. Repository
 
-This project benchmarks Apache Spark workloads running on YARN using the Olist e-commerce dataset. It investigates how shuffle partition counts, broadcast joins, Adaptive Query Execution (AQE), partition pruning, and Parquet file layout affect execution time.
+Maintained by Bhavana.
 
-### Experiments
-
-1. **Shuffle partition tuning:** Compare 200 shuffle partitions against 50.
-2. **Broadcast joins:** Evaluate explicit broadcast joins for product and seller tables.
-3. **Adaptive Query Execution:** Compare AQE enabled and disabled.
-4. **Partition pruning:** Compare filtering partitioned and unpartitioned order data.
-5. **Small-file overhead:** Compare reading a layout containing many Parquet files with a layout containing fewer files.
-
-### Benchmark Environment
-
-- Apache Spark 3.5.1
-- Hadoop 3.3.6 and YARN
-- HDFS storage
-- Docker Compose
-- PySpark and Parquet
-- Synthetic benchmark data created by replicating Olist records 20 times
-
-The scaled order-items dataset contains 2,253,000 rows. Replicated records are synthetic benchmark data, not additional real-world transactions.
-
-### Join and Aggregation Results
-
-| Configuration | Shuffle Partitions | Broadcast | AQE | Runtime |
-|---|---:|---|---|---:|
-| Baseline | 200 | No | No | 67.00 s |
-| Reduced shuffle partitions | 50 | No | No | 34.37 s |
-| Broadcast joins | 50 | Yes | No | 31.97 s |
-| Adaptive Query Execution | 50 | No | Yes | 29.99 s |
-
-All four configurations produced 1,394 aggregated result rows.
-
-The AQE configuration recorded the lowest runtime in this experiment, approximately 55.2% lower than the baseline runtime.
-
-### Partition-Pruning Results
-
-The experiment filtered orders with the status `delivered`.
-
-| Layout | Matching Rows | Read Time |
-|---|---:|---:|
-| Unpartitioned Parquet | 96,478 | 2.05 s |
-| Partitioned by order status | 96,478 | 1.12 s |
-
-The partitioned layout recorded approximately 45.4% lower read time in this run.
-
-### Small-Files Results
-
-The experiment compared two Parquet layouts containing the same scaled order data.
-
-| Layout | Parquet Files | Rows Read | Read Time |
-|---|---:|---:|---:|
-| Many files | 200 | 1,988,820 | 4.54 s |
-| Fewer files | 2 | 1,988,820 | 0.80 s |
-
-The two-file layout recorded approximately 82.4% lower read time in this run.
-
-### Key Findings
-
-- Reducing shuffle partitions improved the observed join-and-aggregation runtime.
-- Explicit broadcast joins and AQE produced additional improvements in the tested configurations.
-- Partitioning by order status reduced the observed time for a matching filter query.
-- Reading fewer Parquet files substantially reduced the observed read time in this environment.
-
-### Benchmark Limitations
-
-Each configuration was measured once. Results can vary with caching, container resources, YARN scheduling, and system load. These measurements are preliminary and should not be interpreted as guaranteed performance improvements. Repeated trials and Spark UI analysis would provide stronger evidence.
-
-### Benchmark Files
-
-- `src/08_scale_data.py` — creates synthetic scaled datasets.
-- `src/09_benchmark.py` — benchmarks joins and aggregation.
-- `src/10_partition_pruning.py` — compares partitioned and unpartitioned reads.
-- `src/11_small_files.py` — compares Parquet file layouts.
-- `benchmarks/results.md` — detailed benchmark report.
+The project focuses on distributed data engineering,
+analytical processing, reproducible performance
+experiments, and evidence-based optimization.

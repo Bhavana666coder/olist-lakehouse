@@ -1,0 +1,72 @@
+[
+  {
+    "configuration": "baseline",
+    "partitions": 50,
+    "total_records": 1988820,
+    "empty_partitions": 28,
+    "non_empty_partitions": 22,
+    "min_partition_size": 0,
+    "max_partition_size": 834920,
+    "mean_partition_size": 39776.4,
+    "median_partition_size": 0.0,
+    "stddev_partition_size": 126112.07,
+    "max_to_average_ratio": 20.9903,
+    "largest_partition_share_pct": 41.9807
+  },
+  {
+    "configuration": "sp_only_16",
+    "partitions": 50,
+    "total_records": 1988820,
+    "empty_partitions": 24,
+    "non_empty_partitions": 26,
+    "min_partition_size": 0,
+    "max_partition_size": 257040,
+    "mean_partition_size": 39776.4,
+    "median_partition_size": 4590.0,
+    "stddev_partition_size": 58343.51,
+    "max_to_average_ratio": 6.4621,
+    "largest_partition_share_pct": 12.9242
+  },
+  {
+    "configuration": "adaptive_40000",
+    "partitions": 50,
+    "total_records": 1988820,
+    "empty_partitions": 15,
+    "non_empty_partitions": 35,
+    "min_partition_size": 0,
+    "max_partition_size": 125929,
+    "mean_partition_size": 39776.4,
+    "median_partition_size": 36849.0,
+    "stddev_partition_size": 36415.98,
+    "max_to_average_ratio": 3.1659,
+    "largest_partition_share_pct": 6.3318
+  },
+  {
+    "configuration": "adaptive_20000",
+    "partitions": 50,
+    "total_records": 1988820,
+    "empty_partitions": 9,
+    "non_empty_partitions": 41,
+    "min_partition_size": 0,
+    "max_partition_size": 171475,
+    "mean_partition_size": 39776.4,
+    "median_partition_size": 36627.0,
+    "stddev_partition_size": 35211.78,
+    "max_to_average_ratio": 4.311,
+    "largest_partition_share_pct": 8.6219
+  },
+  {
+    "configuration": "adaptive_10000",
+    "partitions": 50,
+    "total_records": 1988820,
+    "empty_partitions": 0,
+    "non_empty_partitions": 50,
+    "min_partition_size": 9618,
+    "max_partition_size": 115193,
+    "mean_partition_size": 39776.4,
+    "median_partition_size": 36919.5,
+    "stddev_partition_size": 22358.57,
+    "max_to_average_ratio": 2.896,
+    "largest_partition_share_pct": 5.792
+  }
+]

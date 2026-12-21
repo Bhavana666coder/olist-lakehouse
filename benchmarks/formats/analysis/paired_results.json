@@ -1,0 +1,182 @@
+[
+  {
+    "workload": "full_scan",
+    "trial": 1,
+    "csv_seconds": 25.1573,
+    "parquet_seconds": 88.1018,
+    "runtime_reduction_pct": -250.2037,
+    "speedup": 0.2855,
+    "winner": "csv"
+  },
+  {
+    "workload": "full_scan",
+    "trial": 2,
+    "csv_seconds": 146.9679,
+    "parquet_seconds": 96.772,
+    "runtime_reduction_pct": 34.1543,
+    "speedup": 1.5187,
+    "winner": "parquet"
+  },
+  {
+    "workload": "full_scan",
+    "trial": 3,
+    "csv_seconds": 23.0219,
+    "parquet_seconds": 13.3134,
+    "runtime_reduction_pct": 42.1707,
+    "speedup": 1.7292,
+    "winner": "parquet"
+  },
+  {
+    "workload": "full_scan",
+    "trial": 4,
+    "csv_seconds": 43.7002,
+    "parquet_seconds": 23.1725,
+    "runtime_reduction_pct": 46.9739,
+    "speedup": 1.8859,
+    "winner": "parquet"
+  },
+  {
+    "workload": "full_scan",
+    "trial": 5,
+    "csv_seconds": 22.6188,
+    "parquet_seconds": 13.2011,
+    "runtime_reduction_pct": 41.6366,
+    "speedup": 1.7134,
+    "winner": "parquet"
+  },
+  {
+    "workload": "column_pruning",
+    "trial": 1,
+    "csv_seconds": 17.2191,
+    "parquet_seconds": 11.2752,
+    "runtime_reduction_pct": 34.5192,
+    "speedup": 1.5272,
+    "winner": "parquet"
+  },
+  {
+    "workload": "column_pruning",
+    "trial": 2,
+    "csv_seconds": 17.678,
+    "parquet_seconds": 12.5551,
+    "runtime_reduction_pct": 28.979,
+    "speedup": 1.408,
+    "winner": "parquet"
+  },
+  {
+    "workload": "column_pruning",
+    "trial": 3,
+    "csv_seconds": 20.6449,
+    "parquet_seconds": 11.3795,
+    "runtime_reduction_pct": 44.8798,
+    "speedup": 1.8142,
+    "winner": "parquet"
+  },
+  {
+    "workload": "column_pruning",
+    "trial": 4,
+    "csv_seconds": 31.5555,
+    "parquet_seconds": 18.5575,
+    "runtime_reduction_pct": 41.1909,
+    "speedup": 1.7004,
+    "winner": "parquet"
+  },
+  {
+    "workload": "column_pruning",
+    "trial": 5,
+    "csv_seconds": 17.0568,
+    "parquet_seconds": 11.5786,
+    "runtime_reduction_pct": 32.1174,
+    "speedup": 1.4731,
+    "winner": "parquet"
+  },
+  {
+    "workload": "filtered",
+    "trial": 1,
+    "csv_seconds": 18.6502,
+    "parquet_seconds": 66.2493,
+    "runtime_reduction_pct": -255.2203,
+    "speedup": 0.2815,
+    "winner": "csv"
+  },
+  {
+    "workload": "filtered",
+    "trial": 2,
+    "csv_seconds": 18.1116,
+    "parquet_seconds": 12.4585,
+    "runtime_reduction_pct": 31.2126,
+    "speedup": 1.4538,
+    "winner": "parquet"
+  },
+  {
+    "workload": "filtered",
+    "trial": 3,
+    "csv_seconds": 20.3676,
+    "parquet_seconds": 14.8711,
+    "runtime_reduction_pct": 26.9865,
+    "speedup": 1.3696,
+    "winner": "parquet"
+  },
+  {
+    "workload": "filtered",
+    "trial": 4,
+    "csv_seconds": 30.1041,
+    "parquet_seconds": 23.4987,
+    "runtime_reduction_pct": 21.9419,
+    "speedup": 1.2811,
+    "winner": "parquet"
+  },
+  {
+    "workload": "filtered",
+    "trial": 5,
+    "csv_seconds": 53.174,
+    "parquet_seconds": 13.7942,
+    "runtime_reduction_pct": 74.0584,
+    "speedup": 3.8548,
+    "winner": "parquet"
+  },
+  {
+    "workload": "aggregation",
+    "trial": 1,
+    "csv_seconds": 153.7241,
+    "parquet_seconds": 71.7082,
+    "runtime_reduction_pct": 53.3527,
+    "speedup": 2.1437,
+    "winner": "parquet"
+  },
+  {
+    "workload": "aggregation",
+    "trial": 2,
+    "csv_seconds": 282.7775,
+    "parquet_seconds": 18.345,
+    "runtime_reduction_pct": 93.5126,
+    "speedup": 15.4144,
+    "winner": "parquet"
+  },
+  {
+    "workload": "aggregation",
+    "trial": 3,
+    "csv_seconds": 25.5231,
+    "parquet_seconds": 17.9718,
+    "runtime_reduction_pct": 29.5861,
+    "speedup": 1.4202,
+    "winner": "parquet"
+  },
+  {
+    "workload": "aggregation",
+    "trial": 4,
+    "csv_seconds": 26.5036,
+    "parquet_seconds": 20.4774,
+    "runtime_reduction_pct": 22.7373,
+    "speedup": 1.2943,
+    "winner": "parquet"
+  },
+  {
+    "workload": "aggregation",
+    "trial": 5,
+    "csv_seconds": 24.6023,
+    "parquet_seconds": 16.9007,
+    "runtime_reduction_pct": 31.3044,
+    "speedup": 1.4557,
+    "winner": "parquet"
+  }
+]

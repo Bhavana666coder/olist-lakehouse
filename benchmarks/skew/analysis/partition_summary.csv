@@ -1,0 +1,6 @@
+configuration,partitions,total_records,empty_partitions,non_empty_partitions,min_partition_size,max_partition_size,mean_partition_size,median_partition_size,stddev_partition_size,max_to_average_ratio,largest_partition_share_pct
+baseline,50,1988820,28,22,0,834920,39776.4,0.0,126112.07,20.9903,41.9807
+sp_only_16,50,1988820,24,26,0,257040,39776.4,4590.0,58343.51,6.4621,12.9242
+adaptive_40000,50,1988820,15,35,0,125929,39776.4,36849.0,36415.98,3.1659,6.3318
+adaptive_20000,50,1988820,9,41,0,171475,39776.4,36627.0,35211.78,4.311,8.6219
+adaptive_10000,50,1988820,0,50,9618,115193,39776.4,36919.5,22358.57,2.896,5.792

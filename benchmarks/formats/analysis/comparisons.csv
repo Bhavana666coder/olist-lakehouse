@@ -1,0 +1,5 @@
+workload,csv_mean_seconds,parquet_mean_seconds,mean_runtime_reduction_pct,mean_speedup,csv_median_seconds,parquet_median_seconds,median_runtime_reduction_pct,median_speedup,parquet_wins,csv_wins,ties,parquet_win_rate_pct
+full_scan,52.2932,46.9122,10.2902,1.1147,25.1573,23.1725,7.8896,1.0857,4,1,0,80.0
+column_pruning,20.8309,13.0692,37.2605,1.5939,17.678,11.5786,34.5028,1.5268,5,0,0,100.0
+filtered,28.0815,26.1744,6.7914,1.0729,20.3676,14.8711,26.9865,1.3696,4,1,0,80.0
+aggregation,102.6261,29.0806,71.6635,3.529,26.5036,18.345,30.783,1.4447,5,0,0,100.0

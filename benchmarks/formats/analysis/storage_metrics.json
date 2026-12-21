@@ -1,0 +1,41 @@
+{
+  "application_id": "application_1797755519552_0009",
+  "source_records": 1988820,
+  "columns": 8,
+  "output_partitions": 8,
+  "executors": 2,
+  "csv_compression": "none",
+  "parquet_compression": "snappy",
+  "csv_write_seconds": 18.4883,
+  "parquet_write_seconds": 16.5848,
+  "csv_storage": {
+    "data_files": 8,
+    "logical_bytes": 440308528,
+    "size_mib": 419.9109
+  },
+  "parquet_storage": {
+    "data_files": 8,
+    "logical_bytes": 106586978,
+    "size_mib": 101.6493
+  },
+  "storage_reduction_pct": 75.7927,
+  "csv_to_parquet_size_ratio": 4.131,
+  "csv_validation": {
+    "format": "csv",
+    "record_count": 1988820,
+    "column_count": 8,
+    "data_types_match": true,
+    "missing_rows": 0,
+    "extra_rows": 0,
+    "data_equal": true
+  },
+  "parquet_validation": {
+    "format": "parquet",
+    "record_count": 1988820,
+    "column_count": 8,
+    "data_types_match": true,
+    "missing_rows": 0,
+    "extra_rows": 0,
+    "data_equal": true
+  }
+}
